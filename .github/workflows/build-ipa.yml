@@ -1,0 +1,72 @@
+name: Build SKYZO iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies and add iOS platform
+        run: |
+          npm install
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Set iOS App Icon
+        run: |
+          ICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
+          mkdir -p "$ICON_DIR"
+          sips -z 1024 1024 www/icon-512.png --out "$ICON_DIR/AppIcon-1024.png"
+          cat << 'EOF' > "$ICON_DIR/Contents.json"
+          {
+            "images" : [
+              {
+                "filename" : "AppIcon-1024.png",
+                "idiom" : "universal",
+                "platform" : "ios",
+                "size" : "1024x1024"
+              }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
+
+      - name: Build unsigned iOS Archive
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/SKYZO.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+
+      - name: Package Payload into SKYZO.ipa
+        run: |
+          mkdir -p build/Payload
+          cp -r build/SKYZO.xcarchive/Products/Applications/App.app build/Payload/
+          cd build
+          zip -r SKYZO.ipa Payload
+
+      - name: Upload SKYZO.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SKYZO-iOS-IPA
+          path: build/SKYZO.ipa
