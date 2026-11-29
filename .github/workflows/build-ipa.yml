@@ -18,18 +18,20 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install dependencies and add iOS platform
+      - name: Install dependencies, add iOS and install Pods
         run: |
           npm install
           npx cap add ios
           npx cap sync ios
+          cd ios/App && pod install --repo-update && cd ../..
 
       - name: Set iOS App Icon
         run: |
           ICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
           mkdir -p "$ICON_DIR"
-          sips -z 1024 1024 www/icon-512.png --out "$ICON_DIR/AppIcon-1024.png"
-          cat << 'EOF' > "$ICON_DIR/Contents.json"
+          if [ -f "www/icon-512.png" ]; then
+            sips -z 1024 1024 www/icon-512.png --out "$ICON_DIR/AppIcon-1024.png"
+            cat << 'EOF' > "$ICON_DIR/Contents.json"
           {
             "images" : [
               {
@@ -45,10 +47,11 @@ jobs:
             }
           }
           EOF
+          fi
 
       - name: Build unsigned iOS Archive
         run: |
-          xcodebuild -project ios/App/App.xcodeproj \
+          xcodebuild -workspace ios/App/App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
