@@ -1,0 +1,9 @@
+{
+  "appId": "com.artemshutka.skyzo",
+  "appName": "SKYZO",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "never"
+  }
+}

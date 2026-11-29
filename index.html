@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<title>SKYZO</title>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+
+<!-- ── PWA / «Додати на головний екран» ── -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3B7BF6">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SKYZO">
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--a:#3B7BF6;--a2:#2563EB;--al:#EBF1FF;--am:#93C5FD;--bg:#F0F5FF;--sur:#FFFFFF;--sur2:#F5F8FF;--sur3:#E8EFFF;--bor:#DDE6FF;--txt:#0D1B40;--tx2:#3D5480;--tx3:#8AA0C8;--r:20px;--sh:0 2px 16px rgba(59,123,246,.10);--shh:0 8px 32px rgba(59,123,246,.18);--hero:linear-gradient(160deg,#3B7BF6 0%,#1e40af 100%)}
+.acc-green{--a:#0EA66B;--a2:#0D9161;--al:#DCFFF2;--am:#6EE7B7;--hero:linear-gradient(160deg,#0EA66B,#065F46)}
+.acc-violet{--a:#7C3AED;--a2:#6D28D9;--al:#EDE9FE;--am:#C4B5FD;--hero:linear-gradient(160deg,#7C3AED,#4C1D95)}
+.acc-rose{--a:#E11D48;--a2:#BE123C;--al:#FFE4E6;--am:#FDA4AF;--hero:linear-gradient(160deg,#E11D48,#881337)}
+.acc-amber{--a:#D97706;--a2:#B45309;--al:#FEF3C7;--am:#FCD34D;--hero:linear-gradient(160deg,#D97706,#78350F)}
+.acc-teal{--a:#0D9488;--a2:#0F766E;--al:#CCFBF1;--am:#5EEAD4;--hero:linear-gradient(160deg,#0D9488,#134E4A)}
+.acc-pink{--a:#DB2777;--a2:#BE185D;--al:#FCE7F3;--am:#F9A8D4;--hero:linear-gradient(160deg,#DB2777,#831843)}
+.acc-sky{--a:#0284C7;--a2:#0369A1;--al:#E0F2FE;--am:#7DD3FC;--hero:linear-gradient(160deg,#0284C7,#0C4A6E)}
+body.dark{--bg:#08111F;--sur:#0F1D35;--sur2:#152640;--sur3:#1C2F4A;--bor:rgba(147,197,253,.12);--txt:#E0EAFF;--tx2:#7BA4D8;--tx3:#3D5A80;--sh:0 2px 16px rgba(0,0,0,.4);--shh:0 8px 32px rgba(0,0,0,.5)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:var(--am);border-radius:99px}
+button{cursor:pointer;font-family:'Nunito',sans-serif;border:none;outline:none}
+input{font-family:'Nunito',sans-serif;outline:none}
+
+/* ── HEADER ── */
+.hdr{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--bor);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px;transition:background .3s}
+body.dark .hdr{background:rgba(8,17,31,.9)}
+.hdr-logo{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.3rem;color:var(--a);white-space:nowrap;flex-shrink:0;letter-spacing:-.3px}
+.hdr-logo span{font-weight:700;color:var(--txt)}
+.srch-wrap{flex:1;position:relative}
+.srch-inp{width:100%;background:var(--sur2);border:1.5px solid var(--bor);border-radius:12px;padding:9px 36px 9px 14px;font-size:.88rem;color:var(--txt);transition:border-color .2s,box-shadow .2s}
+.srch-inp::placeholder{color:var(--tx3)}
+.srch-inp:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--al)}
+.srch-ico{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--tx3);pointer-events:none;display:flex}
+.srch-ico svg{width:16px;height:16px;display:block}
+.ac-box{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--sur);border:1.5px solid var(--bor);border-radius:14px;box-shadow:var(--shh);z-index:400;overflow:hidden;display:none;max-height:260px;overflow-y:auto}
+.ac-box.on{display:block}
+.ac-row{padding:11px 14px;font-size:.88rem;color:var(--txt);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bor);cursor:pointer;transition:background .15s}
+.ac-row:last-child{border-bottom:none}
+.ac-row:hover,.ac-row:active{background:var(--al)}
+.ac-row svg{width:16px;height:16px;flex-shrink:0;color:var(--a)}
+.ac-sub{font-size:.73rem;color:var(--tx3);margin-top:1px}
+.hdr-r{display:flex;gap:6px;flex-shrink:0}
+.hbtn{width:38px;height:38px;border-radius:11px;background:var(--sur2);border:1.5px solid var(--bor);display:flex;align-items:center;justify-content:center;color:var(--txt);transition:all .2s;text-decoration:none}
+.hbtn svg{width:18px;height:18px}
+.hbtn:hover,.hbtn:active{background:var(--al);border-color:var(--a)}
+.hbtn.donate-heart{color:#E11D48}
+.hbtn.donate-heart:hover{background:#FFE4E6;border-color:#E11D48}
+body.dark .hbtn.donate-heart:hover{background:rgba(225,29,72,.15)}
+
+/* ── PAGE ── */
+.page{padding:14px 14px 100px;display:flex;flex-direction:column;gap:13px;max-width:600px;margin:0 auto}
+
+/* ── HERO ── */
+.hero{background:var(--hero);border-radius:24px;padding:24px 22px 20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(59,123,246,.35);transition:background .5s}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.hero-city{font-size:.82rem;opacity:.75;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.hero-city svg{width:13px;height:13px;flex-shrink:0}
+.hero-name{font-size:1.3rem;font-weight:800;letter-spacing:-.3px}
+.hero-country{font-size:.75rem;opacity:.6;margin-top:1px}
+.hero-temp{font-family:'Playfair Display',serif;font-size:5.5rem;line-height:.9;letter-spacing:-4px;margin:12px 0 6px}
+.hero-desc{font-size:.95rem;font-weight:400;opacity:.88;font-style:italic}
+.hero-right{text-align:right;position:relative;z-index:1}
+.hero-icon{display:flex;justify-content:flex-end;filter:drop-shadow(0 6px 16px rgba(0,0,0,.25))}
+.hero-icon svg{width:74px;height:74px;stroke-width:1.5}
+.hero-feels{font-size:.8rem;opacity:.7;margin-top:6px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);position:relative;z-index:1}
+.hs{text-align:center;padding:0 4px}
+.hs:not(:last-child){border-right:1px solid rgba(255,255,255,.15)}
+.hs-val{font-size:.95rem;font-weight:800}
+.hs-lbl{font-size:.67rem;opacity:.6;margin-top:2px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
+.hs-lbl svg{width:11px;height:11px}
+
+/* ── HERO WEATHER FX ── */
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sun-rays{position:absolute;top:-55px;right:-55px;width:210px;height:210px;border-radius:50%;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease;
+  background:repeating-conic-gradient(rgba(255,255,255,.32) 0deg 3deg, rgba(255,255,255,0) 3deg 30deg);
+  -webkit-mask-image:radial-gradient(circle, transparent 26%, #000 46%, transparent 76%);
+  mask-image:radial-gradient(circle, transparent 26%, #000 46%, transparent 76%)}
+.sun-rays.active{opacity:1}
+@media (prefers-reduced-motion:no-preference){ .sun-rays.active{animation:sunspin 50s linear infinite} }
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.moon-glow{position:absolute;top:-30px;right:-30px;width:170px;height:170px;border-radius:50%;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease;
+  background:radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 70%)}
+.moon-glow.active{opacity:1}
+
+/* ── SECTION LABEL ── */
+.slbl{font-size:.7rem;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:-2px;padding-left:2px;display:flex;align-items:center;gap:6px}
+.slbl svg{width:13px;height:13px;flex-shrink:0}
+
+/* ── ICONS (general) ── */
+.ico-inline{width:14px;height:14px;flex-shrink:0;vertical-align:-2px}
+
+/* ── CARD ── */
+.card{background:var(--sur);border:1px solid var(--bor);border-radius:var(--r);box-shadow:var(--sh);padding:18px 16px;transition:background .3s,border-color .3s}
+
+/* ── WTTR IFRAME ── */
+.wttr-wrap{border-radius:16px;overflow:hidden;background:var(--sur2);border:1px solid var(--bor)}
+.wttr-wrap iframe{width:100%;border:none;display:block}
+
+/* ── HOURLY ── */
+.hr-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.hr-scroll::-webkit-scrollbar{display:none}
+.hr-pill{flex-shrink:0;background:var(--sur2);border:1.5px solid var(--bor);border-radius:14px;padding:12px 10px;min-width:68px;text-align:center;cursor:pointer;transition:all .2s}
+.hr-pill.on{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 4px 14px rgba(59,123,246,.35)}
+.hr-time{font-size:.68rem;font-weight:700;color:var(--tx3);margin-bottom:6px;letter-spacing:.3px}
+.hr-pill.on .hr-time,.hr-pill.on .hr-pp{color:rgba(255,255,255,.7)}
+.hr-ico{margin-bottom:5px;display:flex;justify-content:center}
+.hr-ico svg{width:20px;height:20px}
+.hr-tmp{font-size:.9rem;font-weight:800}
+.hr-pp{font-size:.63rem;color:var(--tx3);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:2px}
+.hr-pp svg{width:10px;height:10px}
+
+/* ── PRECIP ── */
+.prec-chart{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:8px}
+.prec-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.prec-bar{width:100%;border-radius:4px 4px 0 0;min-height:2px;background:var(--a)}
+.prec-lbl{font-size:.58rem;color:var(--tx3);font-weight:700}
+
+/* ── WEEK ── */
+.wk-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--bor)}
+.wk-item:last-child{border-bottom:none}
+.wk-day{width:70px;font-size:.85rem;font-weight:700}
+.wk-ico{flex-shrink:0;display:flex}
+.wk-ico svg{width:19px;height:19px}
+.wk-desc{flex:1;font-size:.75rem;color:var(--tx3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-bar{width:55px;height:5px;background:var(--sur3);border-radius:3px;overflow:hidden;flex-shrink:0}
+.wk-fill{height:100%;background:linear-gradient(90deg,var(--am),var(--a));border-radius:3px}
+.wk-pp{font-size:.68rem;color:var(--a);font-weight:800;width:34px;text-align:right;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.wk-pp svg{width:11px;height:11px}
+.wk-t{display:flex;gap:5px;font-size:.85rem;font-weight:800;flex-shrink:0}
+.wk-hi{color:var(--txt)}.wk-lo{color:var(--tx3)}
+
+/* ── STATS ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stile{background:var(--sur);border:1px solid var(--bor);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.st-ico{margin-bottom:8px;color:var(--a)}
+.st-ico svg{width:21px;height:21px}
+.st-lbl{font-size:.65rem;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:2px}
+.st-val{font-size:1.15rem;font-weight:800;color:var(--txt)}
+.st-sub{font-size:.72rem;color:var(--tx3);margin-top:2px;font-weight:600}
+.mbar{height:5px;background:var(--sur3);border-radius:3px;margin-top:8px;overflow:hidden}
+.mbar-f{height:100%;border-radius:3px;transition:width .7s ease}
+
+/* ── SUN ── */
+.sun-row{display:flex;align-items:center;justify-content:space-between}
+.sun-block{text-align:center}
+.sun-time{font-size:1.1rem;font-weight:800;color:var(--txt)}
+.sun-lbl{font-size:.68rem;color:var(--tx3);font-weight:700;margin-top:1px;display:flex;align-items:center;justify-content:center;gap:4px}
+.sun-lbl svg{width:12px;height:12px}
+.sun-arc{height:6px;background:var(--sur3);border-radius:3px;margin:14px 0 4px;position:relative;overflow:visible}
+.sun-fill{height:100%;background:linear-gradient(90deg,#FCD34D,#F59E0B);border-radius:3px}
+.sun-ball{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#F59E0B;border:3px solid var(--sur);box-shadow:0 0 10px #F59E0B88}
+.sun-daylen{font-size:.75rem;color:var(--tx3);text-align:center;font-weight:700}
+
+/* ── UV+AQI ── */
+.uv-aqi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uv-circle{position:relative;width:72px;height:72px;flex-shrink:0}
+.uv-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;color:var(--txt)}
+.aqi-badge{width:56px;height:56px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:#fff}
+
+/* ── WIND ── */
+.wind-row{display:flex;align-items:center;gap:16px}
+.compass{width:80px;height:80px;border-radius:50%;flex-shrink:0;border:2px solid var(--bor);position:relative;display:flex;align-items:center;justify-content:center;background:var(--sur2)}
+.cdir{position:absolute;font-size:.55rem;font-weight:800;color:var(--tx3)}
+.cd-n{top:4px;left:50%;transform:translateX(-50%)}
+.cd-s{bottom:4px;left:50%;transform:translateX(-50%)}
+.cd-e{right:5px;top:50%;transform:translateY(-50%)}
+.cd-w{left:5px;top:50%;transform:translateY(-50%)}
+.wind-needle{transition:transform .8s ease;color:var(--a);display:flex}
+.wind-needle svg{width:26px;height:26px}
+.wind-big{font-size:1.6rem;font-weight:900;color:var(--txt)}
+.wind-un{font-size:.75rem;color:var(--tx3);font-weight:600}
+.wind-dir{font-size:.82rem;font-weight:700;color:var(--tx2);margin-top:2px}
+.wind-gust{font-size:.75rem;color:var(--tx3);margin-top:3px;font-weight:600}
+
+/* ── MOON ── */
+.moon-row{display:flex;align-items:center;gap:14px}
+.moon-ico{color:var(--a);display:flex}
+.moon-ico svg{width:40px;height:40px}
+.moon-phase{font-size:.95rem;font-weight:800;color:var(--txt)}
+.moon-sub{font-size:.75rem;color:var(--tx3);font-weight:600;margin-top:3px}
+.moon-nxt{font-size:.72rem;color:var(--tx3);margin-top:5px}
+
+/* ── FEELS ── */
+.feels-row{display:flex;gap:8px}
+.feels-box{flex:1;background:var(--sur2);border-radius:12px;padding:10px;text-align:center}
+.feels-t{font-size:1.1rem;font-weight:800;color:var(--txt)}
+.feels-l{font-size:.67rem;color:var(--tx3);font-weight:700;margin-top:2px}
+.feels-reason{font-size:.78rem;color:var(--tx3);line-height:1.55;margin-top:10px;font-weight:600}
+
+/* ── FAVS ── */
+.fav-list{display:flex;flex-direction:column;gap:7px}
+.fav-row{display:flex;align-items:center;gap:10px;background:var(--sur2);border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid transparent;transition:all .2s}
+.fav-row:hover,.fav-row:active{border-color:var(--a);background:var(--al)}
+.fav-row svg{color:var(--a);flex-shrink:0}
+.fav-city{flex:1;font-size:.88rem;font-weight:700}
+.fav-tmp{font-size:.95rem;font-weight:800;color:var(--a)}
+.fav-rm{background:none;color:var(--tx3);padding:0 4px;display:flex}
+.fav-rm svg{width:15px;height:15px}
+.fav-empty{font-size:.8rem;color:var(--tx3);text-align:center;padding:8px 0;font-weight:600}
+.fav-add{width:100%;background:var(--sur2);border:1.5px dashed var(--bor);border-radius:12px;padding:10px;font-size:.82rem;color:var(--tx3);font-weight:700;margin-top:6px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.fav-add svg{width:14px;height:14px}
+.fav-add:hover,.fav-add:active{border-color:var(--a);color:var(--a);background:var(--al)}
+
+/* ── ALERT ── */
+.alert-box{background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:1.5px solid #FED7AA;border-radius:16px;padding:13px 16px;display:flex;gap:10px;align-items:flex-start}
+body.dark .alert-box{background:rgba(120,53,15,.25);border-color:rgba(251,146,60,.3)}
+.alert-ico{flex-shrink:0;color:#D97706;display:flex}
+.alert-ico svg{width:20px;height:20px}
+.alert-title{font-size:.85rem;font-weight:800;color:#92400E}
+body.dark .alert-title{color:#FCD34D}
+.alert-txt{font-size:.75rem;color:#B45309;margin-top:2px;line-height:1.5;font-weight:600}
+body.dark .alert-txt{color:#FDE68A}
+
+/* ── ERROR BOX ── */
+.err-box{background:var(--sur);border:2px solid #FCA5A5;border-radius:16px;padding:20px;text-align:center}
+.err-ico{margin-bottom:12px;color:#EF4444;display:flex;justify-content:center}
+.err-ico svg{width:40px;height:40px}
+.err-title{font-size:1rem;font-weight:800;color:#EF4444;margin-bottom:6px}
+.err-txt{font-size:.82rem;color:var(--tx3);line-height:1.6;margin-bottom:16px}
+.err-btn{background:var(--a);color:#fff;border:none;border-radius:12px;padding:10px 24px;font-size:.88rem;font-weight:700;cursor:pointer;transition:opacity .2s;display:inline-flex;align-items:center;gap:7px}
+.err-btn svg{width:15px;height:15px}
+.err-btn:hover{opacity:.85}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--bor);display:flex;justify-content:space-around;align-items:center;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);transition:background .3s}
+body.dark .bnav{background:rgba(8,17,31,.92)}
+.btab{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;font-size:.6rem;font-weight:700;color:var(--tx3);letter-spacing:.3px;text-transform:uppercase;padding:4px 12px;border-radius:12px;transition:all .2s}
+.btab svg{width:20px;height:20px}
+.btab.on,.btab:active{color:var(--a);background:var(--al)}
+
+/* ── DRAWER ── */
+.drawer-ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.drawer-ov.on{display:flex;align-items:flex-end}
+.drawer{width:100%;background:var(--sur);border-radius:24px 24px 0 0;padding:20px 18px 40px;box-shadow:0 -8px 48px rgba(0,0,0,.2);animation:slideUp .3s ease;max-height:88vh;overflow-y:auto}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.drawer-handle{width:40px;height:4px;background:var(--bor);border-radius:2px;margin:0 auto 18px}
+.drawer-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--txt);margin-bottom:3px}
+.drawer-sub{font-size:.78rem;color:var(--tx3);margin-bottom:22px;font-weight:600}
+.ds-sec{margin-bottom:20px}
+.ds-lbl{font-size:.68rem;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.theme-row,.unit-row{display:flex;gap:7px}
+.th-opt,.unit-opt{flex:1;border:2px solid var(--bor);border-radius:12px;padding:9px 6px;font-size:.8rem;font-weight:700;color:var(--tx2);background:var(--sur2);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.th-opt svg,.unit-opt svg{width:15px;height:15px}
+.th-opt.on,.unit-opt.on{background:var(--a);border-color:var(--a);color:#fff}
+.acc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.acc-dot{aspect-ratio:1;border-radius:12px;border:3px solid transparent;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;color:#fff}
+.acc-dot svg{width:16px;height:16px}
+.acc-dot.on{border-color:var(--txt)!important;transform:scale(.88)}
+.bg-row{display:flex;flex-wrap:wrap;gap:8px}
+.bg-opt{flex:1;min-width:56px;border-radius:10px;padding:7px 4px;font-size:.68rem;font-weight:700;text-align:center;color:var(--txt);border:2px solid transparent;cursor:pointer;transition:all .2s}
+.bg-opt.on{border-color:var(--a)!important}
+.cust-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.cust-lbl{font-size:.82rem;color:var(--tx2);flex:1;font-weight:600}
+input[type=color]{width:42px;height:34px;border:1.5px solid var(--bor);border-radius:8px;cursor:pointer;padding:2px;background:none}
+.drawer-btn{width:100%;background:var(--a);color:#fff;border-radius:14px;padding:13px;font-size:.95rem;font-weight:800;margin-top:6px;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.drawer-btn svg{width:16px;height:16px}
+.drawer-btn:active{opacity:.85}
+
+/* ── DONATE ── */
+.donate-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:linear-gradient(135deg,#E11D48,#BE123C);color:#fff;border-radius:14px;padding:13px;font-size:.9rem;font-weight:800;text-decoration:none;transition:opacity .2s,transform .2s;box-shadow:0 6px 18px rgba(225,29,72,.32)}
+.donate-btn svg{width:17px;height:17px}
+.donate-btn:hover,.donate-btn:active{opacity:.9}
+.footer-donate{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;font-size:.75rem;font-weight:800;color:var(--a);text-decoration:none;padding:6px 12px;border-radius:99px;background:var(--al);transition:all .2s}
+.footer-donate svg{width:13px;height:13px}
+.footer-donate:hover{background:var(--am);color:#fff}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--txt);color:var(--sur);border-radius:12px;padding:10px 18px;font-size:.82rem;font-weight:700;box-shadow:var(--shh);opacity:0;transition:all .3s;white-space:nowrap;z-index:9000;pointer-events:none}
+
+/* ── INSTALL BUTTON (header) ── */
+.hbtn.install-btn{color:var(--a)}
+.hbtn.install-btn:hover,.hbtn.install-btn:active{background:var(--al);border-color:var(--a)}
+@keyframes installPulse{0%,100%{box-shadow:0 0 0 0 var(--al)}50%{box-shadow:0 0 0 6px var(--al)}}
+.hbtn.install-btn.pulse{animation:installPulse 2.2s ease-in-out infinite}
+
+/* ── INSTALL PROMO CARD (inline, top of page) ── */
+.install-promo{display:none;background:var(--hero);border-radius:20px;padding:16px 16px;color:#fff;align-items:center;gap:13px;box-shadow:0 8px 26px rgba(59,123,246,.3)}
+.install-promo.on{display:flex}
+.install-promo-ico{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.install-promo-ico svg{width:24px;height:24px}
+.install-promo-txt{flex:1;min-width:0}
+.install-promo-title{font-size:.9rem;font-weight:800}
+.install-promo-sub{font-size:.75rem;opacity:.85;margin-top:1px}
+.install-promo-btn{background:#fff;color:var(--a2);border-radius:11px;padding:9px 14px;font-size:.8rem;font-weight:800;white-space:nowrap;flex-shrink:0}
+.install-promo-close{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.install-promo-close svg{width:14px;height:14px}
+
+/* ── INSTALL INSTRUCTIONS DRAWER ── */
+.inst-step{display:flex;align-items:flex-start;gap:12px;padding:12px 2px;border-bottom:1px solid var(--bor)}
+.inst-step:last-child{border-bottom:none}
+.inst-num{width:26px;height:26px;border-radius:50%;background:var(--al);color:var(--a2);font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.inst-body{flex:1;font-size:.87rem;color:var(--txt);line-height:1.45;font-weight:600}
+.inst-body b{color:var(--a)}
+.inst-ico-inline{display:inline-flex;vertical-align:-6px;width:20px;height:20px;background:var(--al);border-radius:6px;align-items:center;justify-content:center;margin:0 2px}
+.inst-ico-inline svg{width:13px;height:13px;color:var(--a)}
+.inst-note{background:var(--sur2);border:1.5px dashed var(--bor);border-radius:14px;padding:11px 13px;font-size:.78rem;color:var(--tx2);font-weight:600;line-height:1.4;margin-top:4px;display:flex;gap:8px;align-items:flex-start}
+.inst-note svg{width:16px;height:16px;flex-shrink:0;color:var(--am);margin-top:1px}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── AUTHOR ── */
+.foot-wrap{text-align:center}
+.author{text-align:center;font-size:.72rem;font-weight:700;color:var(--tx3);letter-spacing:.5px}
+.author strong{color:var(--a)}
+
+/* ── SPIN ── */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:32px;height:32px;border-radius:50%;border:3px solid var(--al);border-top-color:var(--a);animation:spin .7s linear infinite;margin:0 auto}
+.loading-card{background:var(--sur);border:1px solid var(--bor);border-radius:var(--r);padding:32px;text-align:center;box-shadow:var(--sh)}
+.loading-card p{margin-top:12px;font-size:.85rem;color:var(--tx3);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">SKY<span>ZO</span></div>
+  <div class="srch-wrap">
+    <input class="srch-inp" id="srchInp" type="text" placeholder="Місто або село…" autocomplete="off"/>
+    <span class="srch-ico"><i data-lucide="search"></i></span>
+    <div class="ac-box" id="acBox"></div>
+  </div>
+  <div class="hdr-r">
+    <button class="hbtn install-btn pulse" id="installBtn" onclick="handleInstallClick()" title="Встановити SKYZO на телефон" style="display:none"><i data-lucide="download"></i></button>
+    <a class="hbtn donate-heart" href="https://send.monobank.ua/jar/8smyycrYAg" target="_blank" rel="noopener" title="Підтримати проєкт на монобанці"><i data-lucide="heart"></i></a>
+    <button class="hbtn" id="darkBtn" onclick="toggleDark()"><i data-lucide="moon"></i></button>
+    <button class="hbtn" onclick="openDrawer()"><i data-lucide="palette"></i></button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="page" id="page">
+
+  <!-- INSTALL PROMO -->
+  <div class="install-promo" id="installPromo">
+    <div class="install-promo-ico"><i data-lucide="smartphone"></i></div>
+    <div class="install-promo-txt">
+      <div class="install-promo-title">Встанови SKYZO на телефон</div>
+      <div class="install-promo-sub">Швидкий доступ з головного екрана, як звичайний застосунок</div>
+    </div>
+    <button class="install-promo-btn" onclick="handleInstallClick()">Встановити</button>
+    <button class="install-promo-close" onclick="dismissInstallPromo()"><i data-lucide="x"></i></button>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert-box" id="alertBox" style="display:none">
+    <div class="alert-ico" id="alertIco"><i data-lucide="triangle-alert"></i></div>
+    <div><div class="alert-title" id="alertTitle"></div><div class="alert-txt" id="alertTxt"></div></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="sun-rays" id="sunRays" aria-hidden="true"></div>
+    <div class="moon-glow" id="moonGlow" aria-hidden="true"></div>
+    <div class="hero-top">
+      <div>
+        <div class="hero-city"><i data-lucide="map-pin"></i> <span id="hCity">Завантаження…</span></div>
+        <div class="hero-name" id="hName">—</div>
+        <div class="hero-country" id="hCountry"></div>
+        <div class="hero-temp" id="hTemp">—°</div>
+        <div class="hero-desc" id="hDesc">—</div>
+      </div>
+      <div class="hero-right">
+        <span class="hero-icon" id="hIcon"><i data-lucide="cloud-sun"></i></span>
+        <div class="hero-feels" id="hFeels"></div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-val" id="hsWind">—</div><div class="hs-lbl"><i data-lucide="wind"></i>Вітер</div></div>
+      <div class="hs"><div class="hs-val" id="hsHum">—</div><div class="hs-lbl"><i data-lucide="droplet"></i>Вологість</div></div>
+      <div class="hs"><div class="hs-val" id="hsPres">—</div><div class="hs-lbl"><i data-lucide="gauge"></i>Тиск</div></div>
+    </div>
+  </div>
+
+  <!-- loading placeholder -->
+  <div class="loading-card" id="loadingCard">
+    <div class="spin"></div>
+    <p id="loadTxt">Завантажуємо погоду…</p>
+  </div>
+
+  <!-- content (hidden until loaded) -->
+  <div id="mainContent" style="display:contents">
+
+    <div class="slbl"><i data-lucide="clock"></i>Погодинний прогноз</div>
+    <div class="card" style="padding:14px 12px"><div class="hr-scroll" id="hrRow"></div></div>
+
+    <div class="slbl"><i data-lucide="cloud-rain"></i>Опади (мм) · 24 год</div>
+    <div class="card"><div class="prec-chart" id="precChart"></div></div>
+
+    <div class="slbl"><i data-lucide="calendar"></i>Тиждень</div>
+    <div class="card" style="padding:14px 16px" id="wkCard"></div>
+
+    <div class="slbl"><i data-lucide="bar-chart-3"></i>Деталі</div>
+    <div class="grid2">
+      <div class="stile"><div class="st-ico"><i data-lucide="droplet"></i></div><div class="st-lbl">Вологість</div><div class="st-val" id="sHum">—</div><div class="st-sub" id="sHumS">—</div><div class="mbar"><div class="mbar-f" id="bHum" style="background:#60A5FA"></div></div></div>
+      <div class="stile"><div class="st-ico"><i data-lucide="gauge"></i></div><div class="st-lbl">Тиск</div><div class="st-val" id="sPress">—</div><div class="st-sub" id="sPressS">—</div><div class="mbar"><div class="mbar-f" id="bPress" style="background:#A78BFA"></div></div></div>
+      <div class="stile"><div class="st-ico"><i data-lucide="eye"></i></div><div class="st-lbl">Видимість</div><div class="st-val" id="sVis">—</div><div class="st-sub" id="sVisS">—</div><div class="mbar"><div class="mbar-f" id="bVis" style="background:#34D399"></div></div></div>
+      <div class="stile"><div class="st-ico"><i data-lucide="cloud"></i></div><div class="st-lbl">Хмарність</div><div class="st-val" id="sCloud">—</div><div class="st-sub" id="sCloudS">—</div><div class="mbar"><div class="mbar-f" id="bCloud" style="background:#94A3B8"></div></div></div>
+    </div>
+
+    <div class="slbl"><i data-lucide="sun"></i>Сонце</div>
+    <div class="card">
+      <div class="sun-row">
+        <div class="sun-block"><div class="sun-time" id="sunRise">—</div><div class="sun-lbl"><i data-lucide="sunrise"></i>Схід</div></div>
+        <div style="flex:1"></div>
+        <div class="sun-block" style="text-align:right"><div class="sun-time" id="sunSet">—</div><div class="sun-lbl"><i data-lucide="sunset"></i>Захід</div></div>
+      </div>
+      <div class="sun-arc" style="margin:14px 0 4px">
+        <div class="sun-fill" id="sunFill" style="width:50%"></div>
+        <div class="sun-ball" id="sunBall" style="left:50%"></div>
+      </div>
+      <div class="sun-daylen" id="sunDaylen">—</div>
+    </div>
+
+    <div class="slbl"><i data-lucide="sun-medium"></i>УФ&nbsp;· <i data-lucide="leaf"></i>Повітря</div>
+    <div class="uv-aqi-row">
+      <div class="stile">
+        <div class="st-lbl">УФ-індекс</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+          <div class="uv-circle">
+            <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="28" fill="none" stroke="var(--sur3)" stroke-width="7"/><circle id="uvArc" cx="36" cy="36" r="28" fill="none" stroke="#22C55E" stroke-width="7" stroke-dasharray="176" stroke-dashoffset="176" stroke-linecap="round" transform="rotate(-90 36 36)" style="transition:stroke-dashoffset .7s,stroke .5s"/></svg>
+            <div class="uv-num" id="uvN">0</div>
+          </div>
+          <div><div class="st-val" id="uvVal">—</div><div class="st-sub" id="uvCat">—</div></div>
+        </div>
+        <div class="st-sub" id="uvAdv" style="margin-top:8px;line-height:1.5">—</div>
+      </div>
+      <div class="stile">
+        <div class="st-lbl">Якість повітря</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+          <div class="aqi-badge" id="aqiBadge" style="background:#22C55E">—</div>
+          <div><div class="st-val" id="aqiVal">—</div><div class="st-sub" id="aqiCat">—</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px" id="aqiPols"></div>
+      </div>
+    </div>
+
+    <div class="slbl"><i data-lucide="wind"></i>Вітер</div>
+    <div class="card">
+      <div class="wind-row">
+        <div class="compass">
+          <div class="cdir cd-n">Пн</div><div class="cdir cd-s">Пд</div>
+          <div class="cdir cd-e">Сх</div><div class="cdir cd-w">Зх</div>
+          <div class="wind-needle" id="wNeedle"><i data-lucide="navigation"></i></div>
+        </div>
+        <div style="flex:1">
+          <div><span class="wind-big" id="wSpd">—</span><span class="wind-un"> м/с</span></div>
+          <div class="wind-dir" id="wDir">—</div>
+          <div class="wind-gust" id="wGust">Пориви: —</div>
+          <div class="mbar" style="margin-top:8px"><div class="mbar-f" id="bWind" style="background:linear-gradient(90deg,var(--am),var(--a))"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slbl"><i data-lucide="moon"></i>Місяць</div>
+    <div class="card">
+      <div class="moon-row">
+        <div class="moon-ico" id="moonIco"><i data-lucide="moon"></i></div>
+        <div>
+          <div class="moon-phase" id="moonPhase">—</div>
+          <div class="moon-sub" id="moonIllum">—</div>
+          <div class="moon-nxt" id="moonNxt">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slbl"><i data-lucide="thermometer"></i>Температура</div>
+    <div class="card">
+      <div class="feels-row">
+        <div class="feels-box"><div class="feels-t" id="fAct">—</div><div class="feels-l">Фактична</div></div>
+        <div class="feels-box"><div class="feels-t" id="fFeel">—</div><div class="feels-l">Відчувається</div></div>
+        <div class="feels-box"><div class="feels-t" id="fDew">—</div><div class="feels-l">Точка роси</div></div>
+      </div>
+      <div class="feels-reason" id="fReason">—</div>
+    </div>
+
+    <div class="slbl"><i data-lucide="star"></i>Обрані міста</div>
+    <div class="card">
+      <div class="fav-list" id="favList"></div>
+      <button class="fav-add" onclick="addFav()"><i data-lucide="plus"></i>Додати поточне місто</button>
+    </div>
+
+  </div><!-- end mainContent -->
+
+  <div class="foot-wrap">
+    <div class="author">by <strong>shutka artem</strong> · SKYZO</div>
+    <a class="footer-donate" href="https://send.monobank.ua/jar/8smyycrYAg" target="_blank" rel="noopener"><i data-lucide="heart"></i>Підтримати проєкт на монобанці</a>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="btab on" onclick="scrollTo({top:0,behavior:'smooth'})"><i data-lucide="home"></i>Погода</button>
+  <button class="btab" onclick="scrollEl('wkCard')"><i data-lucide="calendar"></i>Тиждень</button>
+  <button class="btab" onclick="scrollEl('hrRow')"><i data-lucide="clock"></i>Години</button>
+  <button class="btab" onclick="tryGeo()"><i data-lucide="locate-fixed"></i>Мене</button>
+  <button class="btab" onclick="openDrawer()"><i data-lucide="palette"></i>Теми</button>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer-ov" id="drawerOv" onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer">
+    <div class="drawer-handle"></div>
+    <div class="drawer-title">Налаштування</div>
+    <div class="drawer-sub">Персоналізуй SKYZO</div>
+    <div class="ds-sec"><div class="ds-lbl">Тема</div><div class="theme-row"><button class="th-opt on" id="thL" onclick="setTheme('light')"><i data-lucide="sun"></i>Світла</button><button class="th-opt" id="thD" onclick="setTheme('dark')"><i data-lucide="moon"></i>Темна</button><button class="th-opt" id="thA" onclick="setTheme('auto')"><i data-lucide="monitor"></i>Авто</button></div></div>
+    <div class="ds-sec"><div class="ds-lbl">Акцент</div><div class="acc-grid" id="accGrid"></div><div class="cust-row"><div class="cust-lbl">Свій колір:</div><input type="color" id="custClr" value="#3B7BF6" oninput="custAcc(this.value)"/></div></div>
+    <div class="ds-sec"><div class="ds-lbl">Фон</div><div class="bg-row" id="bgRow"></div></div>
+    <div class="ds-sec"><div class="ds-lbl">Одиниці</div><div class="unit-row"><button class="unit-opt on" id="uC" onclick="setUnit('C')">°C Цельсій</button><button class="unit-opt" id="uF" onclick="setUnit('F')">°F Фаренгейт</button></div></div>
+    <div class="ds-sec"><div class="ds-lbl">Фонові ефекти</div><div class="theme-row"><button class="th-opt on" id="animOn" onclick="setAnim(true)"><i data-lucide="sparkles"></i>Анімація</button><button class="th-opt" id="animOff" onclick="setAnim(false)"><i data-lucide="pause"></i>Статично</button></div></div>
+    <div class="ds-sec">
+      <div class="ds-lbl">Підтримка проєкту</div>
+      <a class="donate-btn" href="https://send.monobank.ua/jar/8smyycrYAg" target="_blank" rel="noopener"><i data-lucide="heart"></i>Підтримати SKYZO на монобанці</a>
+    </div>
+    <button class="drawer-btn" onclick="closeDrawer()"><i data-lucide="check"></i>Закрити</button>
+  </div>
+</div>
+
+<div class="drawer-ov" id="installOv" onclick="if(event.target===this)closeInstallDrawer()">
+  <div class="drawer">
+    <div class="drawer-handle"></div>
+    <div class="drawer-title">Встановити SKYZO</div>
+    <div class="drawer-sub" id="installSub">Додай застосунок на головний екран</div>
+    <div id="installSteps"></div>
+    <button class="drawer-btn" onclick="closeInstallDrawer()"><i data-lucide="check"></i>Зрозуміло</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+/* ══════════════════════════════════════
+   CONFIG
+══════════════════════════════════════ */
+const ACCS = {
+  blue:  {cls:'',         hex:'#3B7BF6'},
+  green: {cls:'acc-green',hex:'#0EA66B'},
+  viol:  {cls:'acc-violet',hex:'#7C3AED'},
+  rose:  {cls:'acc-rose', hex:'#E11D48'},
+  amber: {cls:'acc-amber',hex:'#D97706'},
+  teal:  {cls:'acc-teal', hex:'#0D9488'},
+  pink:  {cls:'acc-pink', hex:'#DB2777'},
+  sky:   {cls:'acc-sky',  hex:'#0284C7'},
+};
+const BGS = [
+  {l:'Синій',  bg:'#F0F5FF',b2:'#E4ECFF'},
+  {l:'Зелений',bg:'#F0FFF8',b2:'#DCFCE7'},
+  {l:'Рожевий',bg:'#FFF0F5',b2:'#FFE4EC'},
+  {l:'Жовтий', bg:'#FFFBF0',b2:'#FEF9C3'},
+  {l:'Нейтр.', bg:'#F7F9FC',b2:'#EFF2F7'},
+];
+const WD  = ['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+const MO  = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+let usF = false;
+let cData = null;
+let cLat = 48.9226, cLon = 24.7111, cCity = 'Івано-Франківськ', cCountry = 'Україна';
+let favs = [];
+let thMode = 'light';
+let accKey = 'blue';
+let srTO = null;
+let jsonpCallId = 0;
+
+try { favs = JSON.parse(localStorage.getItem('sp_favs') || '[]'); } catch{}
+try { thMode = localStorage.getItem('sp_theme') || 'light'; } catch{}
+try { accKey = localStorage.getItem('sp_accent') || 'blue'; } catch{}
+
+/* ══════════════════════════════════════
+   ICONS — re-render all data-lucide tags
+══════════════════════════════════════ */
+function ic() { if (window.lucide) { try { lucide.createIcons(); } catch {} } }
+
+/* ══════════════════════════════════════
+   JSONP — works from file:// !
+══════════════════════════════════════ */
+function jsonp(url, cb) {
+  const id = 'jp_' + (jsonpCallId++);
+  window[id] = function(data) {
+    delete window[id];
+    document.getElementById(id)?.remove();
+    cb(null, data);
+  };
+  const s = document.createElement('script');
+  s.id = id;
+  s.onerror = () => { delete window[id]; s.remove(); cb(new Error('JSONP error')); };
+  s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + id;
+  document.head.appendChild(s);
+}
+
+/* Open-Meteo does NOT support JSONP — but we can use fetch() from file:// 
+   if the user allows it. Actually the REAL fix: Open-Meteo API has proper 
+   CORS headers (*) so it SHOULD work from file://. The issue was Nominatim.
+   Let's add a timeout + retry with proper error handling. */
+
+function apiGet(url) {
+  return new Promise((resolve, reject) => {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => { ctrl.abort(); reject(new Error('timeout')); }, 10000);
+    fetch(url, { signal: ctrl.signal, mode: 'cors' })
+      .then(r => { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(resolve)
+      .catch(e => { clearTimeout(t); reject(e); });
+  });
+}
+
+/* ══════════════════════════════════════
+   HERO WEATHER BACKGROUND (canvas)
+══════════════════════════════════════ */
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heroCanvas, heroCtx, heroW = 0, heroH = 0, heroDpr = 1;
+let heroParticles = [], heroType = null, heroRAF = null;
+let heroAnimEnabled = !reduceMotion;
+try { const saved = localStorage.getItem('sp_hero_anim'); if (saved) heroAnimEnabled = saved === 'on'; } catch {}
+
+function heroWeatherType(code, isDay) {
+  if ([95,96,99].includes(code)) return 'storm';
+  if ([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)) return 'rain';
+  if ([71,73,75,77,85,86].includes(code)) return 'snow';
+  if ([45,48].includes(code)) return 'fog';
+  if ([2,3].includes(code)) return 'cloudy';
+  return isDay ? 'clear-day' : 'clear-night';
+}
+
+function initHeroCanvas() {
+  heroCanvas = document.getElementById('heroCanvas');
+  if (!heroCanvas) return;
+  heroCtx = heroCanvas.getContext('2d');
+  resizeHeroCanvas();
+  let rTO;
+  window.addEventListener('resize', () => { clearTimeout(rTO); rTO = setTimeout(resizeHeroCanvas, 150); });
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => resizeHeroCanvas()).observe(document.getElementById('hero'));
+  }
+}
+function resizeHeroCanvas() {
+  const hero = document.getElementById('hero');
+  if (!hero || !heroCanvas) return;
+  const rect = hero.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  heroDpr = Math.min(window.devicePixelRatio || 1, 2);
+  heroW = rect.width; heroH = rect.height;
+  heroCanvas.width = heroW * heroDpr; heroCanvas.height = heroH * heroDpr;
+  heroCtx.setTransform(heroDpr, 0, 0, heroDpr, 0, 0);
+  seedHeroParticles();
+}
+
+function makeHeroParticle(type, initRandom) {
+  const x = Math.random() * heroW;
+  switch (type) {
+    case 'rain':  return { x, y: initRandom ? Math.random()*heroH : -20, len:12+Math.random()*14, spd:5+Math.random()*4, drift:1.1, op:.22+Math.random()*.3 };
+    case 'storm': return { x, y: initRandom ? Math.random()*heroH : -20, len:15+Math.random()*16, spd:7+Math.random()*5, drift:1.7, op:.28+Math.random()*.32 };
+    case 'snow':  return { x, y: initRandom ? Math.random()*heroH : -6, r:1.4+Math.random()*2.4, spd:.5+Math.random()*1, sway:Math.random()*Math.PI*2, swaySpd:.01+Math.random()*.02, op:.35+Math.random()*.5 };
+    case 'clear-night': return { x, y: Math.random()*heroH*.85, r:.6+Math.random()*1.3, op:.25+Math.random()*.55, tw:Math.random()*Math.PI*2, twSpd:.015+Math.random()*.03 };
+    case 'fog':   return { x, y: heroH*.25+Math.random()*heroH*.6, r:36+Math.random()*60, spd:.1+Math.random()*.16, op:.05+Math.random()*.07 };
+    default:      return { x, y: heroH*.1+Math.random()*heroH*.55, r:28+Math.random()*50, spd:.05+Math.random()*.1, op:.035+Math.random()*.06 }; // cloudy
+  }
+}
+function seedHeroParticles() {
+  if (!heroType) return;
+  const counts = { rain:heroW/9, storm:heroW/7, snow:heroW/14, 'clear-night':heroW/16, fog:heroW/95, cloudy:heroW/65 };
+  const n = Math.max(6, Math.round(counts[heroType] || 0));
+  heroParticles = (heroType === 'clear-day') ? [] : Array.from({length:n}, () => makeHeroParticle(heroType, true));
+}
+
+function drawHero() {
+  if (!heroCtx || !heroW || !heroH) { heroRAF = requestAnimationFrame(drawHero); return; }
+  heroCtx.clearRect(0, 0, heroW, heroH);
+  const t = heroType;
+  if (t === 'rain' || t === 'storm') {
+    heroCtx.strokeStyle = 'rgba(255,255,255,.6)'; heroCtx.lineWidth = 1.3;
+    heroParticles.forEach(p => {
+      heroCtx.globalAlpha = p.op;
+      heroCtx.beginPath(); heroCtx.moveTo(p.x, p.y); heroCtx.lineTo(p.x + p.drift, p.y + p.len); heroCtx.stroke();
+      p.x += p.drift; p.y += p.spd * 3;
+      if (p.y > heroH) { p.y = -p.len; p.x = Math.random() * heroW; }
+    });
+    if (t === 'storm' && Math.random() < 0.006) {
+      heroCtx.globalAlpha = 0.3; heroCtx.fillStyle = '#fff'; heroCtx.fillRect(0, 0, heroW, heroH);
+    }
+  } else if (t === 'snow') {
+    heroCtx.fillStyle = '#fff';
+    heroParticles.forEach(p => {
+      heroCtx.globalAlpha = p.op;
+      heroCtx.beginPath(); heroCtx.arc(p.x + Math.sin(p.sway) * 8, p.y, p.r, 0, Math.PI * 2); heroCtx.fill();
+      p.y += p.spd; p.sway += p.swaySpd;
+      if (p.y > heroH) { p.y = -6; p.x = Math.random() * heroW; }
+    });
+  } else if (t === 'clear-night') {
+    heroCtx.fillStyle = '#fff';
+    heroParticles.forEach(p => {
+      p.tw += p.twSpd;
+      heroCtx.globalAlpha = p.op * (0.5 + 0.5 * Math.sin(p.tw));
+      heroCtx.beginPath(); heroCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); heroCtx.fill();
+    });
+  } else if (t === 'fog' || t === 'cloudy') {
+    heroParticles.forEach(p => {
+      heroCtx.globalAlpha = p.op;
+      const g = heroCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      g.addColorStop(0, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      heroCtx.fillStyle = g;
+      heroCtx.beginPath(); heroCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); heroCtx.fill();
+      p.x += p.spd;
+      if (p.x - p.r > heroW) p.x = -p.r;
+    });
+  }
+  heroCtx.globalAlpha = 1;
+  heroRAF = requestAnimationFrame(drawHero);
+}
+
+function startHeroAnim() {
+  if (!heroAnimEnabled || heroRAF) return;
+  drawHero();
+}
+function stopHeroAnim() {
+  if (heroRAF) cancelAnimationFrame(heroRAF);
+  heroRAF = null;
+  if (heroCtx) heroCtx.clearRect(0, 0, heroW, heroH);
+}
+
+function setHeroWeather(code, isDay) {
+  const type = heroWeatherType(code, isDay);
+  document.getElementById('sunRays')?.classList.toggle('active', type === 'clear-day');
+  document.getElementById('moonGlow')?.classList.toggle('active', type === 'clear-night');
+  if (type === heroType) return;
+  heroType = type;
+  seedHeroParticles();
+}
+
+function setAnim(on) {
+  heroAnimEnabled = on;
+  try { localStorage.setItem('sp_hero_anim', on ? 'on' : 'off'); } catch {}
+  document.getElementById('animOn')?.classList.toggle('on', on);
+  document.getElementById('animOff')?.classList.toggle('on', !on);
+  if (on) startHeroAnim(); else stopHeroAnim();
+}
+
+/* ══════════════════════════════════════
+   BOOT
+══════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  applyTheme(thMode);
+  applyAcc(accKey);
+  buildDrawer();
+  renderFavs();
+  initHeroCanvas();
+  setAnim(heroAnimEnabled);
+  refreshInstallUI();
+  ic();
+
+  const inp = document.getElementById('srchInp');
+  inp.addEventListener('input', () => {
+    clearTimeout(srTO);
+    const q = inp.value.trim();
+    if (q.length < 2) { closeAC(); return; }
+    srTO = setTimeout(() => doSearch(q), 400);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') closeAC(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.srch-wrap')) closeAC(); });
+
+  // hide mainContent until loaded
+  document.getElementById('mainContent').style.display = 'none';
+
+  loadWeather(cLat, cLon, cCity, cCountry);
+});
+
+/* ══════════════════════════════════════
+   SEARCH — Open-Meteo geocoding has CORS *
+══════════════════════════════════════ */
+async function doSearch(q) {
+  try {
+    const d = await apiGet(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=uk&format=json`
+    );
+    showAC(d.results || []);
+  } catch { closeAC(); }
+}
+
+function showAC(res) {
+  const box = document.getElementById('acBox');
+  if (!res.length) { closeAC(); return; }
+  box.innerHTML = res.map(r => {
+    const sub = [r.admin1, r.country].filter(Boolean).join(', ');
+    return `<div class="ac-row" onclick="pickLoc(${r.latitude},${r.longitude},'${esc(r.name)}','${esc(r.country||'')}')">
+      <i data-lucide="map-pin"></i>
+      <div><div>${esc(r.name)}</div><div class="ac-sub">${esc(sub)}</div></div>
+    </div>`;
+  }).join('');
+  box.classList.add('on');
+  ic();
+}
+
+function pickLoc(lat, lon, name, country) {
+  cLat = lat; cLon = lon; cCity = name; cCountry = country;
+  document.getElementById('srchInp').value = '';
+  closeAC();
+  loadWeather(lat, lon, name, country);
+}
+function closeAC() { document.getElementById('acBox').classList.remove('on'); }
+
+/* ══════════════════════════════════════
+   GEO
+══════════════════════════════════════ */
+async function tryGeo() {
+  if (!navigator.geolocation) { showToast('Геолокація недоступна'); return; }
+  showToast('Визначаємо місце…');
+  navigator.geolocation.getCurrentPosition(
+    async p => {
+      cLat = p.coords.latitude; cLon = p.coords.longitude;
+      // Reverse geocode via Open-Meteo (search nearest city)
+      try {
+        // We'll search with empty name near coords — not ideal but works without Nominatim
+        // Better: use wttr.in name from coords
+        cCity = `${cLat.toFixed(2)},${cLon.toFixed(2)}`;
+        cCountry = '';
+      } catch {}
+      loadWeather(cLat, cLon, cCity, cCountry);
+    },
+    () => showToast('Не вдалося визначити місце'),
+    { timeout: 8000 }
+  );
+}
+
+/* ══════════════════════════════════════
+   LOAD WEATHER
+══════════════════════════════════════ */
+async function loadWeather(lat, lon, city, country) {
+  setLoad('Отримуємо погоду…');
+  document.getElementById('loadingCard').style.display = 'block';
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('alertBox').style.display = 'none';
+
+  try {
+    const wURL =
+      `https://api.open-meteo.com/v1/forecast` +
+      `?latitude=${lat}&longitude=${lon}` +
+      `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,dew_point_2m,uv_index` +
+      `&hourly=temperature_2m,precipitation_probability,weather_code,precipitation` +
+      `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum` +
+      `&wind_speed_unit=ms&timezone=auto&forecast_days=7`;
+
+    const aqURL =
+      `https://air-quality-api.open-meteo.com/v1/air-quality` +
+      `?latitude=${lat}&longitude=${lon}` +
+      `&current=pm2_5,pm10,nitrogen_dioxide,european_aqi`;
+
+    // Run both, don't fail if AQ fails
+    const [wData, aqData] = await Promise.all([
+      apiGet(wURL),
+      apiGet(aqURL).catch(() => ({}))
+    ]);
+
+    cData = { w: wData, aq: aqData, city, country };
+    render(cData);
+
+    document.getElementById('loadingCard').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'contents';
+
+  } catch (e) {
+    console.error(e);
+    showError(e);
+  }
+}
+
+function showError(e) {
+  document.getElementById('loadingCard').innerHTML = `
+    <div class="err-ico"><i data-lucide="wifi-off"></i></div>
+    <div class="err-title">Не вдалося завантажити погоду</div>
+    <div class="err-txt">
+      Схоже, немає доступу до інтернету або API заблоковано.<br><br>
+      <b>Якщо файл відкритий локально</b> — спробуй відкрити через Live Server у VS Code, або просто підключись до інтернету та оновити сторінку.
+    </div>
+    <button class="err-btn" onclick="loadWeather(cLat,cLon,cCity,cCountry)"><i data-lucide="refresh-cw"></i>Спробувати знову</button>
+  `;
+  ic();
+}
+
+function setLoad(txt) { const el = document.getElementById('loadTxt'); if(el) el.textContent = txt; }
+
+/* ══════════════════════════════════════
+   RENDER
+══════════════════════════════════════ */
+function render({ w, aq, city, country }) {
+  const c = w.current, d = w.daily, h = w.hourly;
+  renderHero(c, city, country);
+  renderHourly(h);
+  renderPrec(h);
+  renderWeek(d);
+  renderStats(c);
+  renderSun(d);
+  renderUV(c);
+  renderAQI(aq);
+  renderWind(c);
+  renderMoon();
+  renderFeels(c);
+  renderAlerts(c, d);
+  updFavTemps();
+  ic();
+}
+
+function renderHero(c, city, country) {
+  set('hCity', city); set('hName', city); set('hCountry', country);
+  set('hTemp', (c.temperature_2m > 0 ? '+' : '') + fT(c.temperature_2m) + '°');
+  set('hDesc', wDesc(c.weather_code, c.is_day));
+  seti('hIcon', wIco(c.weather_code, c.is_day));
+  setHeroWeather(c.weather_code, c.is_day);
+  set('hFeels', 'Відчувається ' + fTs(c.apparent_temperature) + '°');
+  set('hsWind', Math.round(c.wind_speed_10m) + ' м/с');
+  set('hsHum', c.relative_humidity_2m + '%');
+  set('hsPres', Math.round(c.pressure_msl * 0.750064) + ' мм');
+}
+
+function renderHourly(h) {
+  const ch = new Date().getHours(); let si = 0;
+  for (let i = 0; i < h.time.length; i++) { if (new Date(h.time[i]).getHours() === ch) { si = i; break; } }
+  const row = document.getElementById('hrRow'); row.innerHTML = '';
+  for (let i = si; i < Math.min(si + 25, h.time.length); i++) {
+    const dt = new Date(h.time[i]), isN = i === si, pp = h.precipitation_probability?.[i] || 0;
+    const el = document.createElement('div');
+    el.className = 'hr-pill' + (isN ? ' on' : '');
+    el.innerHTML = `<div class="hr-time">${isN ? 'ЗАРАЗ' : pad(dt.getHours()) + ':00'}</div>
+      <div class="hr-ico"><i data-lucide="${wIco(h.weather_code[i], dt.getHours() >= 7 && dt.getHours() < 21 ? 1 : 0)}"></i></div>
+      <div class="hr-tmp">${fTs(h.temperature_2m[i])}°</div>
+      <div class="hr-pp">${pp > 5 ? '<i data-lucide="droplet"></i>' + pp + '%' : '—'}</div>`;
+    el.onclick = () => { document.querySelectorAll('.hr-pill').forEach(p => p.classList.remove('on')); el.classList.add('on'); };
+    row.appendChild(el);
+  }
+}
+
+function renderPrec(h) {
+  const ch = new Date().getHours(); let si = 0;
+  for (let i = 0; i < h.time.length; i++) { if (new Date(h.time[i]).getHours() === ch) { si = i; break; } }
+  const bars = h.precipitation?.slice(si, si + 24) || [], maxP = Math.max(...bars, 0.5);
+  document.getElementById('precChart').innerHTML = bars.map((p, i) => {
+    const dt = new Date(h.time[si + i]), ht = Math.max((p / maxP) * 52, p > 0 ? 5 : 2);
+    return `<div class="prec-col"><div class="prec-bar" style="height:${ht}px;opacity:${p > 0 ? 1 : 0.3}"></div><div class="prec-lbl">${i % 4 === 0 ? pad(dt.getHours()) : ''}</div></div>`;
+  }).join('');
+}
+
+function renderWeek(d) {
+  const tMin = Math.min(...d.temperature_2m_min), tMax = Math.max(...d.temperature_2m_max), rng = tMax - tMin || 1;
+  document.getElementById('wkCard').innerHTML = d.weather_code.map((wc, i) => {
+    const dt = new Date(d.time[i]), name = i === 0 ? 'Сьогодні' : i === 1 ? 'Завтра' : WD[dt.getDay()];
+    const lo = ((d.temperature_2m_min[i] - tMin) / rng) * 100;
+    const hi = ((d.temperature_2m_max[i] - tMin) / rng) * 100;
+    const pp = d.precipitation_probability_max?.[i] || 0;
+    return `<div class="wk-item">
+      <div class="wk-day">${name}</div><div class="wk-ico"><i data-lucide="${wIco(wc,1)}"></i></div>
+      <div class="wk-desc">${wDesc(wc,1)}</div>
+      <div class="wk-bar"><div class="wk-fill" style="margin-left:${lo}%;width:${hi-lo}%"></div></div>
+      <div class="wk-pp">${pp > 10 ? '<i data-lucide="droplet"></i>' + pp + '%' : ''}</div>
+      <div class="wk-t"><span class="wk-hi">${fTs(d.temperature_2m_max[i])}°</span><span class="wk-lo">${fTs(d.temperature_2m_min[i])}°</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats(c) {
+  const h = c.relative_humidity_2m, pr = Math.round(c.pressure_msl * 0.750064), vi = c.visibility, cl = c.cloud_cover;
+  set('sHum', h + '%'); set('sHumS', h < 30 ? 'Суха' : h < 60 ? 'Комфортна' : h < 80 ? 'Волога' : 'Дуже волога'); bw('bHum', h);
+  set('sPress', pr + ' мм'); set('sPressS', pr < 750 ? '↓ Низький' : pr < 765 ? 'Норма' : '↑ Високий'); bw('bPress', Math.min(((pr - 720) / 60) * 100, 100));
+  const vk = vi / 1000; set('sVis', vk >= 1 ? Math.round(vk) + ' км' : vi + ' м'); set('sVisS', vk < 1 ? 'Дуже погана' : vk < 5 ? 'Погана' : vk < 10 ? 'Задовільна' : 'Відмінна'); bw('bVis', Math.min((vk / 20) * 100, 100));
+  set('sCloud', cl + '%'); set('sCloudS', cl < 20 ? 'Ясно' : cl < 50 ? 'Малохмарно' : cl < 80 ? 'Мін. хмарність' : 'Хмарно'); bw('bCloud', cl);
+}
+
+function renderSun(d) {
+  const rise = new Date(d.sunrise[0]), set2 = new Date(d.sunset[0]), now = new Date();
+  set('sunRise', pad(rise.getHours()) + ':' + pad(rise.getMinutes()));
+  set('sunSet', pad(set2.getHours()) + ':' + pad(set2.getMinutes()));
+  const tot = set2 - rise, passed = Math.max(0, Math.min(now - rise, tot));
+  const pct = tot > 0 ? (passed / tot) * 100 : 50;
+  document.getElementById('sunFill').style.width = pct + '%';
+  document.getElementById('sunBall').style.left = pct + '%';
+  const dm = Math.round(tot / 60000);
+  set('sunDaylen', `Тривалість дня: ${Math.floor(dm / 60)} год ${dm % 60} хв`);
+}
+
+function renderUV(c) {
+  const uv = c.uv_index || 0, pct = Math.min((uv / 11) * 100, 100);
+  set('uvN', Math.round(uv));
+  const arc = document.getElementById('uvArc');
+  arc.style.strokeDashoffset = 176 - (pct / 100 * 176);
+  let cat, adv, col;
+  if (uv < 3)      { cat='Низький';     adv='Захист не потрібен';       col='#22C55E'; }
+  else if (uv < 6) { cat='Помірний';    adv='SPF 30+';                  col='#F59E0B'; }
+  else if (uv < 8) { cat='Високий';     adv='SPF 30+, тінь, капелюх';  col='#F97316'; }
+  else if (uv <11) { cat='Дуже висок.'; adv='SPF 50+, менше на сонці'; col='#EF4444'; }
+  else             { cat='Екстрем.';    adv='Залишайтесь вдома!';       col='#7C3AED'; }
+  arc.style.stroke = col;
+  set('uvVal', 'УФ ' + Math.round(uv)); set('uvCat', cat); set('uvAdv', adv);
+}
+
+function renderAQI(aq) {
+  const c = aq?.current;
+  if (!c) { set('aqiVal','Немає даних'); set('aqiCat','—'); return; }
+  const idx = c.european_aqi || 0;
+  let cat, col;
+  if (idx < 20)      { cat='Відмінна'; col='#22C55E'; }
+  else if (idx < 40) { cat='Добра';    col='#86EFAC'; }
+  else if (idx < 60) { cat='Помірна';  col='#FCD34D'; }
+  else if (idx < 80) { cat='Погана';   col='#FB923C'; }
+  else               { cat='Небезп.';  col='#EF4444'; }
+  const b = document.getElementById('aqiBadge');
+  b.style.background = col; b.textContent = Math.round(idx);
+  set('aqiVal', 'AQI ' + Math.round(idx)); set('aqiCat', cat);
+  document.getElementById('aqiCat').style.color = col;
+  document.getElementById('aqiPols').innerHTML = [
+    ['PM2.5', c.pm2_5], ['PM10', c.pm10], ['NO₂', c.nitrogen_dioxide]
+  ].filter(p => p[1] != null).map(p =>
+    `<div style="background:var(--sur3);border-radius:8px;padding:5px 8px;font-size:.65rem;font-weight:700;color:var(--tx2);display:flex;justify-content:space-between">${p[0]}<span style="color:var(--txt)">${Math.round(p[1]*10)/10}</span></div>`
+  ).join('');
+}
+
+function renderWind(c) {
+  set('wSpd', Math.round(c.wind_speed_10m));
+  set('wDir', deg2dir(c.wind_direction_10m));
+  set('wGust', 'Пориви: ' + Math.round(c.wind_gusts_10m) + ' м/с');
+  document.getElementById('wNeedle').style.transform = `rotate(${c.wind_direction_10m}deg)`;
+  bw('bWind', Math.min((c.wind_speed_10m / 30) * 100, 100));
+}
+
+function renderMoon() {
+  const now = new Date();
+  const age = (((now - new Date('2000-01-06')) / 2551443000) % 1) * 29.53;
+  const illum = Math.round((1 - Math.cos((age / 29.53) * 2 * Math.PI)) / 2 * 100);
+  const FULL = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="9"/></svg>';
+  let phase, iconHtml;
+  if (age < 1.85)       { phase='Новий місяць';     iconHtml='<i data-lucide="circle"></i>'; }
+  else if (age < 7.38)  { phase='Молодий місяць';   iconHtml='<i data-lucide="moon"></i>'; }
+  else if (age < 9.22)  { phase='Перша чверть';     iconHtml='<i data-lucide="contrast"></i>'; }
+  else if (age < 14.77) { phase='Прибуваючий';      iconHtml='<i data-lucide="moon-star"></i>'; }
+  else if (age < 16.61) { phase='Повня';            iconHtml=FULL; }
+  else if (age < 22.15) { phase='Спадаючий';        iconHtml='<i data-lucide="moon-star" style="transform:scaleX(-1)"></i>'; }
+  else if (age < 23.99) { phase='Остання чверть';   iconHtml='<i data-lucide="contrast" style="transform:scaleX(-1)"></i>'; }
+  else                  { phase='Убуваючий';        iconHtml='<i data-lucide="moon" style="transform:scaleX(-1)"></i>'; }
+  document.getElementById('moonIco').innerHTML = iconHtml;
+  set('moonPhase', phase);
+  set('moonIllum', 'Освітленість: ' + illum + '%');
+  const nf = new Date(now.getTime() + (14.77 - age) * 24 * 3600 * 1000);
+  if (nf > now) set('moonNxt', 'Наступна повня: ' + nf.getDate() + ' ' + MO[nf.getMonth()]);
+}
+
+function renderFeels(c) {
+  set('fAct', fTs(c.temperature_2m) + '°');
+  set('fFeel', fTs(c.apparent_temperature) + '°');
+  set('fDew', fTs(c.dew_point_2m) + '°');
+  const diff = Math.round(c.apparent_temperature - c.temperature_2m);
+  set('fReason', diff < -3
+    ? `Відчувається на ${Math.abs(diff)}° холодніше — вітер та вологість. Одягніться тепліше.`
+    : diff > 3
+    ? `Відчувається на ${diff}° тепліше через вологість та відсутність вітру.`
+    : 'Відчувається близька до фактичної — комфортні умови.');
+}
+
+function renderAlerts(c, d) {
+  const box = document.getElementById('alertBox');
+  const g = c.wind_gusts_10m, pr = d.precipitation_sum?.[0] || 0;
+  if (g > 15) {
+    box.style.display = 'flex';
+    document.getElementById('alertIco').innerHTML = '<i data-lucide="wind"></i>';
+    set('alertTitle', 'Попередження про вітер');
+    set('alertTxt', `Пориви до ${Math.round(g)} м/с. Будьте обережні.`);
+  } else if (pr > 20) {
+    box.style.display = 'flex';
+    document.getElementById('alertIco').innerHTML = '<i data-lucide="cloud-rain"></i>';
+    set('alertTitle', 'Попередження про опади');
+    set('alertTxt', `Очікується ${Math.round(pr)} мм опадів. Можливі підтоплення.`);
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+/* ══════════════════════════════════════
+   FAVORITES
+══════════════════════════════════════ */
+function renderFavs() {
+  const list = document.getElementById('favList');
+  if (!favs.length) { list.innerHTML = '<div class="fav-empty">Немає збережених міст</div>'; return; }
+  list.innerHTML = favs.map((f, i) =>
+    `<div class="fav-row" onclick="pickLoc(${f.lat},${f.lon},'${esc(f.name)}','${esc(f.country||'')}')">
+      <i data-lucide="${f.ico||'cloud-sun'}"></i>
+      <div class="fav-city">${esc(f.name)}</div>
+      <div class="fav-tmp">${f.lt!=null?fTs(f.lt)+'°':'—'}</div>
+      <button class="fav-rm" onclick="event.stopPropagation();rmFav(${i})"><i data-lucide="x"></i></button>
+    </div>`
+  ).join('');
+  ic();
+}
+function addFav() {
+  if (!cData) return;
+  if (favs.find(f => Math.abs(f.lat - cLat) < 0.01)) { showToast('Місто вже в обраних'); return; }
+  const c = cData.w.current;
+  favs.push({ name:cCity, country:cCountry, lat:cLat, lon:cLon, lt:Math.round(c.temperature_2m), ico:wIco(c.weather_code,c.is_day) });
+  try { localStorage.setItem('sp_favs', JSON.stringify(favs)); } catch {}
+  renderFavs(); showToast(cCity + ' додано в обрані!');
+}
+function rmFav(i) { favs.splice(i,1); try { localStorage.setItem('sp_favs',JSON.stringify(favs)); } catch {} renderFavs(); }
+function updFavTemps() {
+  if (!cData) return;
+  favs.forEach(f => {
+    if (Math.abs(f.lat - cLat) < 0.01) {
+      f.lt = Math.round(cData.w.current.temperature_2m);
+      f.ico = wIco(cData.w.current.weather_code, cData.w.current.is_day);
+    }
+  });
+  try { localStorage.setItem('sp_favs', JSON.stringify(favs)); } catch {}
+}
+
+/* ══════════════════════════════════════
+   THEME / ACCENT
+══════════════════════════════════════ */
+function applyTheme(mode) {
+  thMode = mode; try { localStorage.setItem('sp_theme', mode); } catch {}
+  const dark = mode==='dark' || (mode==='auto' && matchMedia('(prefers-color-scheme:dark)').matches);
+  document.body.classList.toggle('dark', dark);
+  const db = document.getElementById('darkBtn');
+  if (db) db.innerHTML = `<i data-lucide="${dark ? 'sun' : 'moon'}"></i>`;
+  ['thL','thD','thA'].forEach((id,i) => { const el=document.getElementById(id); if(el) el.classList.toggle('on',['light','dark','auto'][i]===mode); });
+  ic();
+}
+function setTheme(m) { applyTheme(m); }
+function toggleDark() { setTheme(document.body.classList.contains('dark') ? 'light' : 'dark'); }
+
+function applyAcc(key) {
+  accKey = key; try { localStorage.setItem('sp_accent', key); } catch {}
+  const all = Object.values(ACCS).map(v => v.cls).filter(Boolean);
+  document.body.classList.remove(...all);
+  const cls = ACCS[key]?.cls; if (cls) document.body.classList.add(cls);
+  ['--a','--a2','--al','--am','--hero'].forEach(p => document.body.style.removeProperty(p));
+  updAccUI(key);
+}
+function custAcc(hex) {
+  document.body.classList.remove(...Object.values(ACCS).map(v=>v.cls).filter(Boolean));
+  document.body.style.setProperty('--a', hex);
+  document.body.style.setProperty('--a2', hex);
+  document.body.style.setProperty('--al', hex + '22');
+  document.body.style.setProperty('--am', hex + '88');
+  document.body.style.setProperty('--hero', `linear-gradient(160deg,${hex},${hex}aa)`);
+  updAccUI(null);
+}
+function updAccUI(key) { document.querySelectorAll('.acc-dot').forEach((el,i)=>{ el.classList.toggle('on', Object.keys(ACCS)[i]===key); }); }
+function applyBg(i) {
+  const b = BGS[i];
+  document.documentElement.style.setProperty('--bg', b.bg);
+  document.documentElement.style.setProperty('--sur2', b.b2);
+  document.querySelectorAll('.bg-opt').forEach((el,j)=>el.classList.toggle('on',j===i));
+}
+
+/* ══════════════════════════════════════
+   ВСТАНОВЛЕННЯ НА ГОЛОВНИЙ ЕКРАН (PWA)
+══════════════════════════════════════ */
+let deferredInstallPrompt = null;
+const UA = navigator.userAgent || '';
+const isIOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(UA);
+const isMobileUA = isIOS || isAndroid;
+
+function isStandaloneApp() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function refreshInstallUI() {
+  const btn = document.getElementById('installBtn');
+  const promo = document.getElementById('installPromo');
+  if (isStandaloneApp()) {
+    if (btn) btn.style.display = 'none';
+    if (promo) promo.classList.remove('on');
+    return;
+  }
+  const canShow = !!deferredInstallPrompt || isMobileUA;
+  if (btn) { btn.style.display = canShow ? 'flex' : 'none'; ic(); }
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('sp_install_dismissed') === '1'; } catch {}
+  if (promo) promo.classList.toggle('on', canShow && isMobileUA && !dismissed);
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  refreshInstallUI();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  refreshInstallUI();
+  showToast('SKYZO встановлено! 🎉');
+});
+
+function dismissInstallPromo() {
+  document.getElementById('installPromo').classList.remove('on');
+  try { sessionStorage.setItem('sp_install_dismissed', '1'); } catch {}
+}
+
+async function handleInstallClick() {
+  // Android/Chrome/Edge — реальне одне натискання встановлює застосунок
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    try {
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') showToast('Встановлюємо SKYZO…');
+    } catch {}
+    deferredInstallPrompt = null;
+    refreshInstallUI();
+    return;
+  }
+  // iOS та браузери без підтримки автоустановлення — показуємо покрокову інструкцію
+  openInstallDrawer();
+}
+
+function openInstallDrawer() {
+  const sub = document.getElementById('installSub');
+  const steps = document.getElementById('installSteps');
+  if (isIOS) {
+    sub.textContent = 'На iPhone/iPad це займе 10 секунд';
+    steps.innerHTML = `
+      <div class="inst-step"><div class="inst-num">1</div><div class="inst-body">Натисни <b>Поширити</b> <span class="inst-ico-inline"><i data-lucide="upload"></i></span> в панелі браузера</div></div>
+      <div class="inst-step"><div class="inst-num">2</div><div class="inst-body">Прогорни список і обери <b>«На Початковий екран»</b> <span class="inst-ico-inline"><i data-lucide="square-plus"></i></span></div></div>
+      <div class="inst-step"><div class="inst-num">3</div><div class="inst-body">Натисни <b>«Додати»</b> у верхньому правому куті</div></div>
+      <div class="inst-note"><i data-lucide="info"></i>Apple не дозволяє сайтам робити цей крок автоматично — тому і потрібні ці 3 дотики. Значок SKYZO з'явиться на головному екрані й відкриватиметься як окремий застосунок.</div>
+    `;
+  } else if (isAndroid) {
+    sub.textContent = 'Через меню браузера це займе кілька секунд';
+    steps.innerHTML = `
+      <div class="inst-step"><div class="inst-num">1</div><div class="inst-body">Відкрий меню браузера <b>⋮</b> у верхньому правому куті</div></div>
+      <div class="inst-step"><div class="inst-num">2</div><div class="inst-body">Обери <b>«Додати на головний екран»</b> або <b>«Встановити застосунок»</b></div></div>
+      <div class="inst-step"><div class="inst-num">3</div><div class="inst-body">Підтверди кнопкою <b>«Додати» / «Встановити»</b></div></div>
+      <div class="inst-note"><i data-lucide="info"></i>Значок SKYZO з'явиться на головному екрані й відкриватиметься як звичайний застосунок.</div>
+    `;
+  } else {
+    sub.textContent = 'Встанови SKYZO як застосунок на комп\u2019ютері';
+    steps.innerHTML = `
+      <div class="inst-step"><div class="inst-num">1</div><div class="inst-body">Натисни значок встановлення <b>⊕</b> в адресному рядку браузера</div></div>
+      <div class="inst-step"><div class="inst-num">2</div><div class="inst-body">Підтверди кнопкою <b>«Встановити»</b></div></div>
+      <div class="inst-note"><i data-lucide="info"></i>Або відкрий цю сторінку з телефону — там встановлення ще простіше.</div>
+    `;
+  }
+  document.getElementById('installOv').classList.add('on');
+  ic();
+}
+function closeInstallDrawer() { document.getElementById('installOv').classList.remove('on'); }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+/* ══════════════════════════════════════
+   DRAWER
+══════════════════════════════════════ */
+function buildDrawer() {
+  document.getElementById('accGrid').innerHTML = Object.entries(ACCS).map(([k,v]) => {
+    const sel = accKey === k;
+    return `<div class="acc-dot ${sel?'on':''}" style="background:${v.hex}" onclick="applyAcc('${k}')">${sel?'<i data-lucide="check"></i>':''}</div>`;
+  }).join('');
+  document.getElementById('bgRow').innerHTML = BGS.map((b,i) =>
+    `<div class="bg-opt" style="background:${b.bg};border-color:var(--bor)" onclick="applyBg(${i})">${b.l}</div>`
+  ).join('');
+  ic();
+}
+function openDrawer() { document.getElementById('drawerOv').classList.add('on'); }
+function closeDrawer() { document.getElementById('drawerOv').classList.remove('on'); }
+
+/* ══════════════════════════════════════
+   UNITS
+══════════════════════════════════════ */
+function setUnit(u) {
+  usF = u==='F';
+  ['uC','uF'].forEach((id,i) => { const el=document.getElementById(id); if(el) el.classList.toggle('on',i===(usF?1:0)); });
+  if (cData) render(cData);
+}
+function fT(c) { return usF ? Math.round(c*9/5+32) : Math.round(c); }
+function fTs(c) { const v=fT(c); return (v>0?'+':'')+v; }
+
+/* ══════════════════════════════════════
+   UTILS
+══════════════════════════════════════ */
+function set(id, txt) { const el=document.getElementById(id); if(el) el.textContent=txt; }
+function seti(id, name) { const el=document.getElementById(id); if(el) el.innerHTML = `<i data-lucide="${name}"></i>`; }
+function bw(id, w)    { const el=document.getElementById(id); if(el) el.style.width=w+'%'; }
+function pad(n)        { return n.toString().padStart(2,'0'); }
+function esc(s)        { return (s||'').replace(/'/g,"\\'").replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function deg2dir(d)    { return ['Північ','Пн-Сх','Схід','Пд-Сх','Південь','Пд-Зх','Захід','Пн-Зх'][Math.round(d/45)%8]; }
+function scrollEl(id)  { document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2800); }
+
+/* ══════════════════════════════════════
+   WMO CODES → lucide icon names
+══════════════════════════════════════ */
+function wIco(code, isDay) {
+  const m={
+    0:isDay?'sun':'moon', 1:isDay?'cloud-sun':'cloud-moon', 2:isDay?'cloud-sun':'cloud-moon', 3:'cloud',
+    45:'cloud-fog',48:'cloud-fog',
+    51:'cloud-drizzle',53:'cloud-drizzle',55:'cloud-rain',
+    56:'cloud-snow',57:'cloud-snow',
+    61:'cloud-rain',63:'cloud-rain',65:'cloud-rain-wind',
+    66:'cloud-snow',67:'cloud-snow',
+    71:'cloud-snow',73:'cloud-snow',75:'cloud-snow',77:'cloud-snow',
+    80:isDay?'cloud-sun-rain':'cloud-moon-rain',81:'cloud-rain-wind',82:'cloud-rain-wind',
+    85:'cloud-snow',86:'cloud-snow',
+    95:'cloud-lightning',96:'cloud-lightning',99:'cloud-lightning'
+  };
+  return m[code]||'thermometer';
+}
+function wDesc(code, isDay) {
+  const m={0:isDay?'Ясне небо':'Ясна ніч',1:isDay?'Переважно ясно':'Переважно ясно',2:'Мінлива хмарність',3:'Хмарно',45:'Туман',48:'Ожеледний туман',51:'Слабка мряка',53:'Помірна мряка',55:'Сильна мряка',56:'Крижана мряка',57:'Крижана мряка',61:'Невеликий дощ',63:'Помірний дощ',65:'Сильний дощ',66:'Крижаний дощ',67:'Крижаний дощ',71:'Невеликий сніг',73:'Помірний сніг',75:'Сильний сніг',77:'Снігові зерна',80:'Зливовий дощ',81:'Помірний злив',82:'Сильний злив',85:'Снігові зливи',86:'Сильні снігові зливи',95:'Гроза',96:'Гроза з градом',99:'Гроза з сильним градом'};
+  return m[code]||'Невідомо';
+}
+</script>
+</body>
+</html>
